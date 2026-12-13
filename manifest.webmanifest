@@ -1,0 +1,23 @@
+{
+  "name": "Menú · Vida Açaí Bar",
+  "short_name": "Vida Açaí",
+  "description": "Menú digital interactivo de Vida Açaí Bar.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#A8C0E1",
+  "theme_color": "#290D3D",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
