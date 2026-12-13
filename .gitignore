@@ -6,6 +6,8 @@ dist/
 .DS_Store
 ._*
 .AppleDouble
+*.icloud
+*.tmp
 
 # Material pesado que no hace falta en el repo
 Fotos/
