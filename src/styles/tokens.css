@@ -1,0 +1,55 @@
+:root {
+  --purple: #290d3d;
+  --purple-2: #3a1653;
+  --purple-3: #1c0829;
+  --blue: #a8c0e1;
+  --blue-2: #7e9fca;
+  --blue-3: #dce7f4;
+  --blue-4: #edf3fa;
+  --cream: #f5f1f8;
+  --white: #ffffff;
+  --page: #ecf2f9;
+  --ink: #2a1438;
+  --muted: #6b5a77;
+  --line: rgba(41, 13, 61, 0.11);
+  --line-strong: rgba(41, 13, 61, 0.2);
+  --danger: #b23b4a;
+  --focus: #5b7fb0;
+
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+    sans-serif;
+  --font-script: 'Caveat', 'Bradley Hand', cursive;
+
+  --shadow-sm: 0 2px 10px rgba(41, 13, 61, 0.05);
+  --shadow-md: 0 16px 36px -22px rgba(41, 13, 61, 0.4);
+  --shadow-lg: 0 30px 70px -32px rgba(41, 13, 61, 0.58);
+
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+
+  --grad-purple: linear-gradient(145deg, #35124d 0%, #290d3d 55%, #1d082b 100%);
+  --grad-blue: linear-gradient(145deg, #bfd2e9 0%, #a8c0e1 58%, #93b2d8 100%);
+
+  --container: 1180px;
+  --pad: 20px;
+  --header-h: 64px;
+  --nav-h: 60px;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (min-width: 720px) {
+  :root {
+    --pad: 30px;
+    --header-h: 76px;
+    --nav-h: 62px;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --pad: 32px;
+  }
+}

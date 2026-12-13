@@ -1,0 +1,15 @@
+# Dependencias y build
+node_modules/
+dist/
+
+# macOS / iCloud
+.DS_Store
+._*
+.AppleDouble
+
+# Material pesado que no hace falta en el repo
+Fotos/
+*.pdf
+
+# Logs
+*.log
