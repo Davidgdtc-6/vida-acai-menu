@@ -134,6 +134,34 @@
   color: rgba(41, 13, 61, 0.82);
 }
 
+/* Warm cream panel for waffle */
+.hero-split--cream .hero-split__panel {
+  background: linear-gradient(145deg, #f8edda 0%, #eedbbb 58%, #e2c49a 100%);
+  color: var(--purple);
+}
+
+.hero-split--cream .hero__watermark {
+  opacity: 0.18;
+}
+
+.hero-split--cream .hero__eyebrow {
+  color: var(--purple);
+}
+
+.hero-split--cream .hero__title-light {
+  color: rgba(41, 13, 61, 0.62);
+}
+
+.hero-split--cream .hero__description {
+  color: rgba(41, 13, 61, 0.76);
+}
+
+.hero-split--cream .hero__note {
+  border-color: rgba(41, 13, 61, 0.16);
+  background: rgba(255, 255, 255, 0.42);
+  color: rgba(41, 13, 61, 0.82);
+}
+
 .hero__action {
   position: relative;
   z-index: 1;
@@ -756,7 +784,7 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 3px;
+  gap: 10px;
   padding: 12px 12px 13px;
 }
 
@@ -767,32 +795,26 @@
   letter-spacing: -0.01em;
 }
 
-.drink-card__hint {
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--muted);
-  font-size: 0.68rem;
-  line-height: 1.35;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.drink-card__packaging {
-  color: var(--muted);
-  font-size: 0.62rem;
-  line-height: 1.35;
-}
-
 .drink-card__cta {
   display: flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
   margin-top: auto;
-  padding-top: 7px;
-  font-size: 0.65rem;
+  padding: 9px 12px;
+  border-radius: 999px;
+  background: var(--purple);
+  color: var(--white);
+  font-size: 0.68rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+  transition: background 0.22s var(--ease);
+}
+
+.drink-card:hover .drink-card__cta {
+  background: var(--purple-2);
 }
 
 @media (min-width: 560px) {

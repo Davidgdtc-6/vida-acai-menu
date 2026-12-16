@@ -1,6 +1,5 @@
 import { categories, waffle } from '../data/menu'
-import { formatMoney } from '../lib/format'
-import { PhotoHero } from './Hero'
+import { SplitHero } from './Hero'
 
 interface WaffleSectionProps {
   active: boolean
@@ -19,23 +18,25 @@ export function WaffleSection({ active, onOpenWaffle }: WaffleSectionProps) {
       hidden={!active}
     >
       {category ? (
-        <PhotoHero
+        <SplitHero
           category={category}
-          eyebrow="Waffle protéico"
+          tone="cream"
+          eyebrow="Waffle proteico"
           title={
             <>
               <span className="hero__title-light">Waffle</span>{' '}
               <strong>proteico</strong>
             </>
           }
-          price={formatMoney(waffle.basePrice)}
-          priceNote={`Envase +${formatMoney(waffle.packagingFee)} · Total ${formatMoney(waffle.basePrice + waffle.packagingFee)}`}
           description={waffle.description}
-          note="Normal o troceado · Helado extra +$1.50"
-          action={{
-            label: 'Personalizar mi waffle',
-            onClick: onOpenWaffle,
-          }}
+          note={
+            <>
+              {waffle.tag}
+              <span aria-hidden="true"> · </span>
+              Normal o troceado · Helado extra +$1.50
+            </>
+          }
+          action={{ label: 'Personalizar mi waffle', onClick: onOpenWaffle }}
         />
       ) : null}
     </section>

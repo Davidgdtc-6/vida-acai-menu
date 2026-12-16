@@ -1,7 +1,7 @@
 import { categories, drinks } from '../data/menu'
 import type { OptionProduct } from '../types/menu'
 import { formatMoney } from '../lib/format'
-import { PhotoHero } from './Hero'
+import { SplitHero } from './Hero'
 import { ArrowRightIcon } from './Icons'
 import { ProductImage } from './ProductImage'
 
@@ -22,8 +22,9 @@ export function DrinksSection({ active, onOpenDrink }: DrinksSectionProps) {
       hidden={!active}
     >
       {category ? (
-        <PhotoHero
+        <SplitHero
           category={category}
+          tone="purple"
           eyebrow="Bebidas & Matchas"
           title={
             <>
@@ -32,6 +33,7 @@ export function DrinksSection({ active, onOpenDrink }: DrinksSectionProps) {
             </>
           }
           description="Matchas, smoothie de açaí, yogurt y agua. Elige tu favorito y personalízalo."
+          reverse
         />
       ) : null}
 
@@ -42,51 +44,32 @@ export function DrinksSection({ active, onOpenDrink }: DrinksSectionProps) {
         </div>
 
         <div className="drink-grid">
-          {drinks.map((drink) => {
-            const hasOptions = drink.optionGroups.length > 0
-            return (
-              <button
-                key={drink.id}
-                type="button"
-                className="drink-card"
-                onClick={() => onOpenDrink(drink)}
-              >
-                <span className="drink-card__media">
-                  <ProductImage
-                    imageKey={drink.image}
-                    alt={drink.imageAlt}
-                    sizes="(max-width: 700px) 46vw, 300px"
-                    fallback={drink.fallback}
-                  />
-                  <span className="drink-card__price">{formatMoney(drink.basePrice)}</span>
+          {drinks.map((drink) => (
+            <button
+              key={drink.id}
+              type="button"
+              className="drink-card"
+              onClick={() => onOpenDrink(drink)}
+            >
+              <span className="drink-card__media">
+                <ProductImage
+                  imageKey={drink.image}
+                  alt={drink.imageAlt}
+                  sizes="(max-width: 700px) 46vw, 300px"
+                  fallback={drink.fallback}
+                />
+                <span className="drink-card__price">{formatMoney(drink.basePrice)}</span>
+              </span>
+              <span className="drink-card__body">
+                <span className="drink-card__name">{drink.name}</span>
+                <span className="drink-card__cta">
+                  Elegir
+                  <ArrowRightIcon size={15} />
                 </span>
-                <span className="drink-card__body">
-                  <span className="drink-card__name">{drink.name}</span>
-                  {drink.optionsHint ? (
-                    <span className="drink-card__hint">{drink.optionsHint}</span>
-                  ) : (
-                    <span className="drink-card__hint">
-                      {hasOptions ? 'Personaliza tu pedido' : 'Agregar al pedido'}
-                    </span>
-                  )}
-                  <span className="drink-card__packaging">
-                    {drink.packagingFee > 0
-                      ? `Envase +${formatMoney(drink.packagingFee)} · Total ${formatMoney(drink.basePrice + drink.packagingFee)}`
-                      : 'Sin costo de envase'}
-                  </span>
-                  <span className="drink-card__cta">
-                    Elegir
-                    <ArrowRightIcon size={15} />
-                  </span>
-                </span>
-              </button>
-            )
-          })}
+              </span>
+            </button>
+          ))}
         </div>
-
-        <p className="section-note">
-          Leche de almendras <span aria-hidden="true">·</span> +$1.00 en los matchas
-        </p>
       </div>
     </section>
   )

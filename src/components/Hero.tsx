@@ -12,7 +12,7 @@ interface HeroAction {
 
 interface SplitHeroProps {
   category: Category
-  tone: 'purple' | 'blue'
+  tone: 'purple' | 'blue' | 'cream'
   eyebrow: string
   title: ReactNode
   description?: string
