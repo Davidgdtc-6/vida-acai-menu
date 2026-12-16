@@ -359,7 +359,7 @@ export default function App() {
     : undefined
 
   return (
-    <div className={`app ${count > 0 ? 'app--cart' : ''}`}>
+    <div className={`app ${count > 0 ? 'app--cart' : ''} ${activeCategory ? '' : 'app--landing'}`}>
       <a className="skip-link" href="#menu">
         Saltar al menú
       </a>
@@ -378,7 +378,11 @@ export default function App() {
         />
       ) : null}
 
-      <main id="menu" className="menu-main" ref={mainRef}>
+      <main
+        id="menu"
+        className={`menu-main ${activeCategory ? '' : 'menu-main--landing'}`}
+        ref={mainRef}
+      >
         {activeCategory ? (
           <>
             <AcaiSection

@@ -152,6 +152,8 @@ Las imágenes finales están en `public/images/`, optimizadas en WebP (480/960 p
 
 La foto de agua se usa solo como ilustración genérica y sigue la licencia de Pexels. El resto de las imágenes proviene del material original del negocio.
 
+Las cuatro tarjetas de la pantalla inicial usan ilustraciones nuevas en `public/images/landing-{acai,pan,waffle,bebidas}-{480,960}.webp`, generadas a partir de los PNG originales guardados en `Fotos/Ilustraciones landing/` (esa carpeta no se versiona).
+
 Paleta: `#A8C0E1`, `#290D3D`, `#FFFFFF`, `#F5F1F8`.
 
 ## WhatsApp

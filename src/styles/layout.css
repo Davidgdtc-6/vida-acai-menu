@@ -4,6 +4,10 @@
   min-height: 100vh;
 }
 
+.app--landing {
+  background: var(--purple);
+}
+
 /* Header */
 .site-header {
   position: sticky;
@@ -184,15 +188,20 @@
   scroll-margin-top: calc(var(--header-h) + 57px);
 }
 
+.menu-main--landing {
+  max-width: none;
+  padding: 0;
+}
+
 /* Landing */
 .landing {
   position: relative;
   overflow: hidden;
-  padding: 28px 20px 24px;
-  border-radius: var(--radius-lg);
+  min-height: calc(100vh - var(--header-h));
+  min-height: calc(100dvh - var(--header-h));
+  padding: clamp(30px, 6vw, 64px) var(--pad) clamp(48px, 8vw, 84px);
   background: var(--grad-purple);
   color: var(--white);
-  box-shadow: var(--shadow-lg);
 }
 
 .landing__flower {
@@ -208,40 +217,22 @@
 .landing__intro {
   position: relative;
   z-index: 1;
-  max-width: 620px;
-  margin-bottom: 22px;
-}
-
-.landing__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 10px;
-  color: var(--blue);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto clamp(24px, 4vw, 40px);
 }
 
 .landing__title {
-  max-width: 17ch;
-  font-size: clamp(2rem, 9vw, 3.4rem);
+  max-width: 22ch;
+  font-size: clamp(2.4rem, 8vw, 4.4rem);
   font-weight: 400;
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 
 .landing__title strong {
   font-weight: 800;
-}
-
-.landing__subtitle {
-  max-width: 44ch;
-  margin-top: 12px;
-  color: rgba(255, 255, 255, 0.76);
-  font-size: 0.9rem;
-  line-height: 1.5;
 }
 
 .landing__grid {
@@ -249,76 +240,90 @@
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: clamp(10px, 2.2vw, 20px);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
 }
 
 .landing-card {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 18px;
-  background: var(--white);
+  border-radius: clamp(18px, 2.2vw, 26px);
+  background: linear-gradient(180deg, #ffffff 0%, var(--cream) 100%);
   color: var(--purple);
   text-align: left;
-  box-shadow: 0 18px 36px -24px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 26px 54px -30px rgba(0, 0, 0, 0.72);
   transition:
     transform 0.22s var(--ease),
     box-shadow 0.22s var(--ease);
 }
 
 .landing-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 22px 42px -22px rgba(0, 0, 0, 0.62);
+  transform: translateY(-4px);
+  box-shadow: 0 32px 60px -28px rgba(0, 0, 0, 0.78);
+}
+
+.landing-card:active {
+  transform: translateY(-1px);
 }
 
 .landing-card__media {
   position: relative;
   display: block;
-  height: clamp(108px, 21vw, 184px);
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: var(--blue-3);
+  background: radial-gradient(circle at 50% 42%, #ffffff 0%, var(--cream) 72%);
+}
+
+.landing-card__media .product-image {
+  height: 100%;
+  padding: 4%;
+  background: transparent;
+}
+
+.landing-card__media .product-image img:not(.product-image__flower) {
+  object-fit: contain;
 }
 
 .landing-card__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: 4px;
-  padding: 14px 14px 13px;
+  gap: 10px;
+  padding: 0 clamp(12px, 1.6vw, 18px) clamp(14px, 1.8vw, 20px);
 }
 
 .landing-card__name {
-  font-size: 1rem;
+  font-size: clamp(1rem, 1.5vw, 1.3rem);
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.1;
   letter-spacing: -0.02em;
-}
-
-.landing-card__tagline {
-  color: var(--muted);
-  font-size: 0.7rem;
-  line-height: 1.35;
 }
 
 .landing-card__cta {
   display: inline-flex;
   align-self: flex-start;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   margin-top: auto;
-  padding: 6px 10px;
+  padding: 7px 12px;
   border-radius: 999px;
-  background: var(--blue-4);
-  color: var(--purple);
-  font-size: 0.62rem;
+  background: var(--purple);
+  color: var(--white);
+  font-size: 0.64rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: background 0.22s var(--ease);
+  transition:
+    background 0.22s var(--ease),
+    gap 0.22s var(--ease);
 }
 
 .landing-card:hover .landing-card__cta {
-  background: var(--blue-3);
+  gap: 9px;
+  background: var(--purple-2);
 }
 
 .category-panel {
@@ -450,39 +455,24 @@
   }
 
   .landing {
-    padding: 40px 36px 36px;
+    padding: 48px var(--pad) 72px;
   }
 
   .landing__intro {
-    margin-bottom: 28px;
-  }
-
-  .landing__subtitle {
-    font-size: 0.98rem;
+    margin-bottom: 34px;
   }
 
   .landing__grid {
-    gap: 16px;
+    gap: 18px;
   }
 
   .landing-card {
-    border-radius: 20px;
-  }
-
-  .landing-card__media {
-    height: 180px;
+    border-radius: 24px;
   }
 
   .landing-card__body {
-    padding: 16px 16px 15px;
-  }
-
-  .landing-card__name {
-    font-size: 1.12rem;
-  }
-
-  .landing-card__tagline {
-    font-size: 0.76rem;
+    gap: 12px;
+    padding: 0 18px 18px;
   }
 
   .menu-main {
@@ -513,50 +503,46 @@
   }
 }
 
+@media (min-width: 1000px) {
+  .landing__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
 @media (max-width: 379px) {
   .landing {
-    padding: 22px 16px 18px;
+    padding: 24px 14px 36px;
   }
 
-  .landing__eyebrow {
-    font-size: 0.62rem;
+  .landing__intro {
+    margin-bottom: 22px;
   }
 
   .landing__title {
-    font-size: 1.8rem;
-  }
-
-  .landing__subtitle {
-    font-size: 0.82rem;
+    font-size: 2.05rem;
   }
 
   .landing__grid {
     gap: 9px;
   }
 
+  .landing-card {
+    border-radius: 16px;
+  }
+
   .landing-card__body {
-    padding: 11px 11px 10px;
+    gap: 8px;
+    padding: 0 11px 12px;
   }
 
   .landing-card__name {
-    font-size: 0.86rem;
-  }
-
-  .landing-card__tagline {
-    font-size: 0.64rem;
+    font-size: 0.92rem;
   }
 
   .landing-card__cta {
-    width: 100%;
-    justify-content: center;
-    padding: 6px 4px;
-    font-size: 0.55rem;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-  }
-
-  .landing-card__cta svg {
-    display: none;
+    padding: 6px 9px;
+    font-size: 0.56rem;
   }
 
   .header-cart__label {
