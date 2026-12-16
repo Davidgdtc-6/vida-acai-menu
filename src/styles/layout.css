@@ -5,7 +5,7 @@
 }
 
 .app--landing {
-  background: var(--white);
+  background: var(--purple-3);
 }
 
 /* Header */
@@ -208,19 +208,18 @@
 .landing__hero {
   position: relative;
   overflow: hidden;
-  padding: clamp(32px, 5.5vw, 58px) var(--pad) clamp(40px, 7vw, 72px);
-  border-radius: 0 0 clamp(26px, 4vw, 40px) clamp(26px, 4vw, 40px);
-  background: var(--grad-purple);
-  color: var(--white);
+  padding: clamp(22px, 4.6vw, 42px) var(--pad) clamp(8px, 1.8vw, 14px);
+  background: var(--white);
+  color: var(--purple);
 }
 
 .landing__flower {
   position: absolute;
-  top: -44px;
-  right: -52px;
-  width: 230px;
-  opacity: 0.1;
-  transform: rotate(18deg);
+  top: -26px;
+  right: -18px;
+  width: clamp(108px, 22vw, 164px);
+  opacity: 0.07;
+  transform: rotate(14deg);
   pointer-events: none;
 }
 
@@ -246,7 +245,7 @@
 }
 
 .landing__catalog {
-  padding: clamp(22px, 3.6vw, 38px) var(--pad) clamp(40px, 6vw, 64px);
+  padding: clamp(14px, 2.4vw, 24px) var(--pad) clamp(40px, 6vw, 64px);
   background: var(--white);
 }
 
@@ -263,22 +262,20 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: clamp(18px, 2.2vw, 26px);
-  background: linear-gradient(180deg, #ffffff 0%, var(--cream) 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #fbf7fd 100%);
   color: var(--purple);
   text-align: left;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 14px 34px -26px rgba(41, 13, 61, 0.62);
   transition:
     transform 0.22s var(--ease),
-    border-color 0.22s var(--ease),
     box-shadow 0.22s var(--ease);
 }
 
 .landing-card:hover {
   transform: translateY(-4px);
-  border-color: var(--line-strong);
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 22px 40px -24px rgba(41, 13, 61, 0.52);
 }
 
 .landing-card:active {
@@ -438,6 +435,7 @@
 
 .app--landing .site-footer {
   margin-top: 0;
+  border-radius: 0;
 }
 
 .app--cart .menu-main {
@@ -477,11 +475,11 @@
   }
 
   .landing__hero {
-    padding: 54px var(--pad) 82px;
+    padding: 34px var(--pad) 10px;
   }
 
   .landing__catalog {
-    padding: 34px var(--pad) 62px;
+    padding: 22px var(--pad) 62px;
   }
 
   .landing__grid {
@@ -534,11 +532,11 @@
 
 @media (max-width: 379px) {
   .landing__hero {
-    padding: 26px 14px 36px;
+    padding: 20px 14px 6px;
   }
 
   .landing__catalog {
-    padding: 20px 14px 36px;
+    padding: 12px 14px 36px;
   }
 
   .landing__title {

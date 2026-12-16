@@ -19,6 +19,7 @@ interface BuilderPageProps {
   price: string
   priceNote?: string
   editMode?: boolean
+  tone?: 'purple' | 'cream'
   onClose: () => void
   children: ReactNode
   footer: ReactNode
@@ -37,6 +38,7 @@ export function BuilderPage({
   price,
   priceNote,
   editMode = false,
+  tone = 'purple',
   onClose,
   children,
   footer,
@@ -70,7 +72,7 @@ export function BuilderPage({
 
   return createPortal(
     <div
-      className={`builder-root ${className}`}
+      className={`builder-root builder-root--${tone} ${className}`}
       data-closing={closing || undefined}
     >
       <div

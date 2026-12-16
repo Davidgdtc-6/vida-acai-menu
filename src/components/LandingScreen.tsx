@@ -21,7 +21,7 @@ export function LandingScreen({ onSelect }: LandingScreenProps) {
       <div className="landing__hero">
         <img
           className="landing__flower"
-          src={assetUrl('images/flower-white.png')}
+          src={assetUrl('images/flower-purple.png')}
           alt=""
           aria-hidden="true"
         />

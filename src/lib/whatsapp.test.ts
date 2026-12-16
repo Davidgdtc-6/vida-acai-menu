@@ -37,9 +37,11 @@ describe('WhatsApp handoff', () => {
 
     const message = decodeURIComponent(url.split('?text=')[1])
     expect(message).toBe(buildOrderSummary([line]))
-    expect(message).toContain('Quiero hacer un pedido de Vida Açaí Bar')
-    expect(message).toContain('Producto: $4.50 c/u · Envase: $0.25 c/u')
-    expect(message).toContain('TOTAL: $4.75')
+    expect(message).toContain('Quiero hacer un pedido de *Vida Açaí Bar*')
+    expect(message).toContain(
+      '• Precio: $4.50 producto + $0.25 envase = $4.75 c/u',
+    )
+    expect(message).toContain('*TOTAL: $4.75*')
   })
 
   it('includes delivery details and charges the fee once', () => {
@@ -57,11 +59,11 @@ describe('WhatsApp handoff', () => {
     })
     const message = decodeURIComponent(url.split('?text=')[1])
 
-    expect(message).toContain('NOTA DEL PEDIDO')
+    expect(message).toContain('*NOTA DEL PEDIDO*')
     expect(message).toContain('Cliente: Ana')
     expect(message).toContain('Dirección: Calle 1')
     expect(message).toContain('Delivery: $1.50')
-    expect(message).toContain('TOTAL: $6.25')
+    expect(message).toContain('*TOTAL: $6.25*')
   })
 
   it('marks and consumes the pending handoff only once', () => {

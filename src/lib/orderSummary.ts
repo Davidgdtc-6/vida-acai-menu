@@ -44,29 +44,24 @@ export function getLineDetailLines(line: CartLine): string[] {
     const details: string[] = [`Base: ${bowl.base}`]
 
     for (const group of groups) {
-      if (group.included.length === 0 && group.extras.length === 0) continue
-      const names = [
-        ...group.included.map((ingredient) => ingredient.name),
-        ...group.extras.map((ingredient) => {
-          const price = group.category.extraPrice
-          return price > 0
-            ? `${ingredient.name} (extra +${formatMoney(price)})`
-            : `${ingredient.name} (extra)`
-        }),
-      ]
-      details.push(`${group.category.name}: ${names.join(', ')}`)
+      const included = group.included.map((ingredient) => ingredient.name)
+      const extras = group.extras.map((ingredient) => ingredient.name)
+
+      if (included.length > 0) {
+        details.push(`${group.category.name}: ${included.join(', ')}`)
+      }
+
+      if (extras.length > 0) {
+        const extraLabel =
+          group.category.extraPrice > 0
+            ? `${group.category.name} extra (+${formatMoney(group.category.extraPrice)})`
+            : `${group.category.name} extra`
+        details.push(`${extraLabel}: ${extras.join(', ')}`)
+      }
     }
 
     if (line.selections.length === 0) {
       details.push('Sin ingredientes seleccionados')
-    }
-
-    const extrasTotal = groups.reduce(
-      (total, group) => total + group.extras.length * group.category.extraPrice,
-      0,
-    )
-    if (extrasTotal > 0) {
-      details.push(`Extras: +${formatMoney(extrasTotal)}`)
     }
 
     return details
@@ -95,6 +90,27 @@ function buildCustomerLines(customer: CustomerInfo): string[] {
   return lines
 }
 
+function buildLinePrice(
+  basePrice: number,
+  customization: number,
+  packaging: number,
+  unitTotal: number,
+): string {
+  if (customization === 0 && packaging === 0) {
+    return `• Precio: ${formatMoney(unitTotal)} c/u`
+  }
+
+  const parts = [`${formatMoney(basePrice)} producto`]
+  if (customization > 0) {
+    parts.push(`${formatMoney(customization)} extras`)
+  }
+  if (packaging > 0) {
+    parts.push(`${formatMoney(packaging)} envase`)
+  }
+
+  return `• Precio: ${parts.join(' + ')} = ${formatMoney(unitTotal)} c/u`
+}
+
 export function buildOrderSummary(
   lines: CartLine[],
   details: Partial<OrderInfo> = {},
@@ -107,70 +123,80 @@ export function buildOrderSummary(
     lines,
     fulfillment === 'delivery' ? deliveryFee : 0,
   )
-  const divider = '--------------------------------'
-  const greeting = `¡Hola! ¿Cómo estás? Quiero hacer un pedido de ${brand.name}:`
+  const divider = '━━━━━━━━━━━━━━━'
+  const greeting = `¡Hola! 👋 Quiero hacer un pedido de *${brand.name}*.`
 
   if (lines.length === 0) {
-    return [greeting, divider, 'Tu pedido está vacío.'].join('\n')
+    return [greeting, '', 'Tu pedido está vacío.'].join('\n')
   }
 
   const body = lines
-    .map((line) => {
+    .map((line, index) => {
       const subtotal = getLineSubtotal(line)
       const unitTotal = getLineUnitTotal(line)
       const basePrice = getLineBaseUnitPrice(line)
       const customization = getLineCustomizationUnitPrice(line)
       const packaging = getLinePackagingFee(line)
       const parts = [
-        `${line.quantity} × ${getLineTitle(line)} — ${formatMoney(subtotal)}`,
-        ...getLineDetailLines(line).map((detail) => `   ${detail}`),
-        `   Producto: ${formatMoney(basePrice)} c/u${
-          packaging > 0 ? ` · Envase: ${formatMoney(packaging)} c/u` : ' · Sin envase'
-        }`,
+        `*${index + 1}) ${getLineTitle(line)} × ${line.quantity}*`,
+        ...getLineDetailLines(line).map((detail) => `• ${detail}`),
       ]
+
       if (line.note) {
-        parts.push(`   Nota: ${line.note}`)
+        parts.push(`• Nota: ${line.note}`)
       }
-      if (customization > 0) {
-        parts.push(`   Personalización: +${formatMoney(customization)} c/u`)
-      }
-      if (line.quantity > 1) {
-        parts.push(`   Unitario: ${formatMoney(unitTotal)}`)
-      }
+
+      parts.push(
+        buildLinePrice(basePrice, customization, packaging, unitTotal),
+        `• Total: *${formatMoney(subtotal)}*`,
+      )
+
       return parts.join('\n')
     })
     .join('\n\n')
 
-  const sections = [greeting, '', `PEDIDO · ${brand.name.toUpperCase()}`, divider, body]
+  const sections = [
+    greeting,
+    '',
+    `*PEDIDO · ${brand.name.toUpperCase()}*`,
+    divider,
+    body,
+  ]
 
   if (hasOrderNote({ note })) {
-    sections.push(divider, 'NOTA DEL PEDIDO', note.trim())
+    sections.push('', divider, '*NOTA DEL PEDIDO*', note.trim())
   }
 
-  sections.push(
-    divider,
-    fulfillment === 'delivery'
-      ? `ENTREGA: ${getFulfillmentLabel('delivery')}`
-      : `ENTREGA: ${getFulfillmentLabel('pickup')}`,
-  )
-
+  sections.push('', divider, '*ENTREGA*')
   if (fulfillment === 'delivery') {
-    sections.push(...buildCustomerLines(customer))
+    sections.push(
+      getFulfillmentLabel('delivery'),
+      ...buildCustomerLines(customer),
+    )
+  } else {
+    sections.push(getFulfillmentLabel('pickup'))
   }
 
   sections.push(
+    '',
     divider,
+    '*RESUMEN DE PAGO*',
     `Productos: ${formatMoney(totals.products)}`,
-    `Personalizaciones: ${formatMoney(totals.customizations)}`,
-    `Envases: ${formatMoney(totals.packaging)}`,
   )
 
+  if (totals.customizations > 0) {
+    sections.push(`Personalizaciones: ${formatMoney(totals.customizations)}`)
+  }
+  if (totals.packaging > 0) {
+    sections.push(`Envases: ${formatMoney(totals.packaging)}`)
+  }
   if (fulfillment === 'delivery') {
     sections.push(`Delivery: ${formatMoney(totals.delivery)}`)
   }
 
   sections.push(
-    `TOTAL: ${formatMoney(totals.total)}`,
+    `*TOTAL: ${formatMoney(totals.total)}*`,
+    '',
     brand.taxNote,
     brand.handle,
   )

@@ -72,6 +72,7 @@ export function OptionsSheet({
           : 'Sin costo de envase'
       }
       editMode={mode === 'edit'}
+      tone={product.categoryId === 'waffle' ? 'cream' : 'purple'}
       onClose={onClose}
       footer={
         <div className="sheet-buy">
